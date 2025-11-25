@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Andriamandrantomana Nantenaina</title>
+
+  <!-- Styles intégrés pour une mise en place rapide -->
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1720;
+      --muted:#9aa4b2;
+      --text:#e6eef6;
+      --accent:#ef4444;
+      --accent-2:#ffffff;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --container:1100px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#05060a,var(--bg));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    .container{max-width:var(--container);margin:0 auto;padding:1.25rem}
+    .header{position:sticky;top:0;background:linear-gradient(180deg,rgba(0,0,0,0.45),transparent);backdrop-filter:blur(6px);z-index:50}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:.6rem 0}
+    .brand h1{margin:0;font-size:1rem;font-weight:700;letter-spacing:.2px}
+    .nav a{color:var(--muted);text-decoration:none;margin-left:1rem;font-weight:600}
+    .nav a:hover{color:var(--accent)}
+
+    /* Hero */
+    .hero{padding:2.2rem 0}
+    .hero-grid{display:grid;grid-template-columns:320px 1fr;gap:2rem;align-items:center}
+    .hero-left{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:1rem;border-radius:var(--radius);display:flex;justify-content:center;align-items:center}
+    .portrait{width:100%;border-radius:10px;object-fit:cover;border:3px solid rgba(255,255,255,0.04)}
+    .hero-right h2{margin:0;font-size:1.8rem}
+    .name{color:var(--accent);font-weight:800}
+    .role{color:var(--muted);margin:.4rem 0 1rem}
+
+    /* CTA */
+    .hero-cta{display:flex;gap:.8rem;margin-bottom:1rem}
+    .btn{padding:.6rem 1rem;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ff6b6b);color:var(--accent-2);box-shadow:0 10px 30px rgba(239,68,68,0.18)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--muted)}
+
+    .tech-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+    .tech-tags span{background:var(--glass);padding:.35rem .6rem;border-radius:999px;color:var(--muted);font-weight:700;font-size:.85rem}
+
+    .hero-desc{color:var(--muted);margin:1rem 0}
+    .stats{display:flex;gap:1rem;margin-top:1rem}
+    .stat{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:.6rem 1rem;border-radius:10px;text-align:center}
+    .stat strong{display:block;color:var(--accent);font-size:1.1rem}
+
+    .card{background:var(--card);padding:1.2rem;border-radius:var(--radius);margin:1.2rem 0;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .work-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .work-item{border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#0b1116,#0f1720);padding:.6rem}
+    .work-item img{width:100%;height:140px;object-fit:cover;border-radius:8px;margin-bottom:.6rem}
+    .work-item h4{margin:.2rem 0;color:var(--accent-2)}
+    .work-item p{color:var(--muted);font-size:.95rem}
+
+    .timeline{display:flex;flex-direction:column;gap:1rem}
+    .t-item{display:flex;gap:1rem}
+    .t-meta{min-width:120px;color:var(--muted);font-weight:700}
+    .t-body h4{margin:.2rem 0}
+    .t-body ul{margin:.4rem 0 0;padding-left:1.1rem;color:var(--muted)}
+
+    .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    blockquote{margin:0;padding:1rem;border-left:4px solid var(--accent);background:linear-gradient(180deg,#071018,#0b1116);border-radius:8px}
+    cite{display:block;margin-top:.6rem;color:var(--muted);font-style:normal}
+
+    .contact a{color:var(--accent);text-decoration:none}
+    .footer{padding:2rem 0;text-align:center;color:var(--muted)}
+
+    /* Lightbox */
+    #lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);z-index:9999}
+    #lightbox img{max-width:92%;max-height:92%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+
+    /* Theme toggle (light mode overrides) */
+    :root.light {
+      --bg:#f7f6f2;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --text:#0f1724;
+      --accent:#0ea5e9;
+      --accent-2:#061019;
+      --glass: rgba(0,0,0,0.04);
+    }
+
+    /* Animations */
+    .card, .work-item, .t-item, blockquote {transition:transform .28s ease, box-shadow .28s ease}
+    .card:hover, .work-item:hover, .t-item:hover, blockquote:hover {transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr;gap:1rem}
+      .work-grid{grid-template-columns:repeat(2,1fr)}
+      .test-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      .nav{display:none}
+      .portrait{width:180px}
+      .work-grid{grid-template-columns:1fr}
+    }
+
+    /* Small helper */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Andriamandrantomana Nantenaina</h1>
+      </div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <button id="theme-toggle" aria-label="Toggle theme" class="btn ghost" style="margin-left:1rem">🌗</button>
+      </nav>
+    </div>
+  </header>
+
+  <section id="about" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-left">
+        <!-- Remplace portrait.jpg par ton image (format carré recommandé) -->
+        <img src="portrait.jpeg" alt="Portrait d'Andriam" class="portrait" loading="lazy" />
+      </div>
+
+      <div class="hero-right">
+        <h2 id="typing">Bonjour, je suis <span class="name">Andriam</span></h2>
+        <p class="role">Opérateur logistique · Technicien informatique</p>
+
+        <div class="hero-cta">
+          <a class="btn primary" id="download-cv">📄 Télécharger mon CV</a>
+          <a class="btn ghost" href="CV_Nantenaina%20vf.pdf" download>My resume</a>
+        </div>
+
+        <div class="tech-tags">
+          <span>React</span><span>JavaScript</span><span>HTML5</span><span>CSS</span><span>Base de données</span><span>Excel</span>
+        </div>
+
+        <p class="hero-desc">Habitué aux processus précis et au contrôle qualité, j’assure la fiabilité, la cohérence et la mise à jour quotidienne de flux de données, y compris dans des systèmes GPS et logiciels métiers.</p>
+
+        <div class="stats" aria-hidden="false">
+          <div class="stat" data-target="85">%<strong>%</strong><span>Créativité</span></div>
+          <div class="stat" data-target="90%"><span>%</span><strong>0</strong><span>Détermination</span></div>
+          <div class="stat" data-target="95%"><span>%</span><strong>0</strong><span>Réalisation</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="work" class="card work">
+      <h3>Projets récents</h3>
+      <div class="work-grid">
+        <article class="work-item">
+          <img src="work-1.jpg" alt="GAC Dashboard" loading="lazy" />
+          <h4>GAC Ops Dashboard</h4>
+          <p>Ce système permet de suivre de manière centralisée le kilométrage, la consommation de carburant et les pannes de chaque véhicule.
+             Il fournit des rapports, des alertes et des statistiques pour optimiser l’entretien et la gestion du parc automobile</p>
+        </article>
+        <article class="work-item">
+          <img src="work-2.jpg" alt="React Portfolio" loading="lazy" />
+          <h4>React Portfolio</h4>
+          <p>Site personnel responsive et accessible.</p>
+        </article>
+        <article class="work-item">
+          <img src="work-3.jpg" alt="Data QA Toolkit" loading="lazy" />
+          <h4>Data QA Toolkit</h4>
+          <p>Outils Excel pour contrôle qualité et reporting.</p>
+        </article>
+        <article class="work-item">
+          <img src="work-4.jpg" alt="Network Guide" loading="lazy" />
+          <h4>Network Setup Guide</h4>
+          <p>Documentation d’installation et configuration réseau.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" class="card experience">
+      <h3>Expériences</h3>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-meta">Déc 2023 – Présent</div>
+          <div class="t-body">
+            <h4>IDRENTAL — Opérateur logistique</h4>
+            <ul>
+              <li>Gestion flotte, suivi pannes, entretien, carburant; reporting sur GAC Car Fleet.</li>
+              <li>Gestion chauffeurs : affectation, suivi permis, rotation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-meta">Avr 2023 – Sept 2023</div>
+          <div class="t-body">
+            <h4>Lumière & Technologie — Maintenance IT</h4>
+            <ul>
+              <li>Diagnostic matériel, installation systèmes, contrôle qualité des données.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="t-item">
+          <div class="t-meta">Jan 2023 – Mars 2023</div>
+          <div class="t-body">
+            <h4>RandevTeam — Stagiaire Front‑End</h4>
+            <ul>
+              <li>Optimisation UX, développement React/React Native.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card testimonials">
+      <h3>Témoignages</h3>
+      <div class="test-grid">
+        <blockquote>“Fiable, rigoureux, excellent suivi des véhicules.” <cite>— Chef d’exploitation</cite></blockquote>
+        <blockquote>“Diagnostique vite, améliore la qualité de saisie.” <cite>— Responsable IT</cite></blockquote>
+        <blockquote>“Bon sens UX, progression rapide en React.” <cite>— Mentor front‑end</cite></blockquote>
+      </div>
+    </section>
+
+    <section id="contact" class="card contact">
+      <h3>Contact</h3>
+      <p>📍 Ambavahaditokana Itaosy</p>
+      <p>📧 <a href="mailto:andriamjr@gmail.com">andriamjr@gmail.com</a></p>
+      <p>📞 <a href="tel:+261349712321">034 97 123 21</a></p>
+
+      <form id="contact-form" style="margin-top:1rem;display:grid;gap:.6rem;max-width:520px">
+        <input id="name" name="name" placeholder="Votre nom" required style="padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)">
+        <input id="email" name="email" type="email" placeholder="Votre email" required style="padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)">
+        <textarea id="message" name="message" placeholder="Votre message" required rows="4" style="padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--text)"></textarea>
+        <button type="submit" class="btn primary">Envoyer</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 — Andriamandrantomana Nantenaina</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox container -->
+  <div id="lightbox" aria-hidden="true"><img src="" alt="Agrandissement"></div>
+
+  <!-- Scripts intégrés : smooth scroll, CV download, compteurs, lightbox, lazy loading (native), theme toggle, form validation, typing -->
+  <script>
+    /* Smooth scroll for internal links */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href && href.startsWith('#')){
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    /* CV download button (download direct file in same folder) */
+    (function(){
+      const cvBtn = document.getElementById('download-cv');
+      if(cvBtn){
+        cvBtn.addEventListener('click', ()=> {
+          const cvPath = 'CV_Nantenaina%20vf.pdf'; // mettre à jour si nécessaire
+          // tentative de téléchargement
+          window.location.href = cvPath;
+        });
+      }
+    })();
+
+    /* Animated counters */
+    (function(){
+      function animateCounters() {
+        document.querySelectorAll('.stat').forEach(stat=>{
+          const el = stat.querySelector('strong');
+          const target = Math.max(0, parseInt(stat.getAttribute('data-target')) || 0);
+          let current = 0;
+          const duration = 1200;
+          const stepTime = Math.max(12, Math.floor(duration / Math.max(1, target)));
+          const step = Math.max(1, Math.floor(target / (duration / stepTime)));
+          const interval = setInterval(()=>{
+            current += step;
+            if(current >= target){
+              el.textContent = target;
+              clearInterval(interval);
+            } else {
+              el.textContent = current;
+            }
+          }, stepTime);
+        });
+      }
+
+      function onVisible(el, cb){
+        const obs = new IntersectionObserver((entries, o)=>{
+          entries.forEach(entry=>{
+            if(entry.isIntersecting){ cb(); o.disconnect(); }
+          });
+        }, {threshold: 0.4});
+        obs.observe(el);
+      }
+
+      const statsSection = document.querySelector('.stats');
+      if(statsSection) onVisible(statsSection, animateCounters);
+    })();
+
+    /* Lightbox for project images */
+    (function(){
+      const thumbs = document.querySelectorAll('.work-item img');
+      if(thumbs.length){
+        const lb = document.getElementById('lightbox');
+        const lbImg = lb.querySelector('img');
+        thumbs.forEach(t=>{
+          t.style.cursor='zoom-in';
+          t.addEventListener('click', e=>{
+            lbImg.src = e.currentTarget.src;
+            lb.style.display = 'flex';
+            lb.setAttribute('aria-hidden', 'false');
+          });
+        });
+        lb.addEventListener('click', ()=> {
+          lb.style.display = 'none';
+          lb.setAttribute('aria-hidden', 'true');
+          lb.querySelector('img').src = '';
+        });
+      }
+    })();
+
+    /* Theme toggle with localStorage */
+    (function(){
+      const toggle = document.getElementById('theme-toggle');
+      const root = document.documentElement;
+      const saved = localStorage.getItem('site-theme');
+      if(saved === 'light') root.classList.add('light');
+
+      toggle && toggle.addEventListener('click', ()=>{
+        root.classList.toggle('light');
+        localStorage.setItem('site-theme', root.classList.contains('light') ? 'light' : 'dark');
+      });
+    })();
+
+    /* Contact form validation and mailto fallback */
+    (function(){
+      const form = document.getElementById('contact-form');
+      if(form){
+        form.addEventListener('submit', e=>{
+          e.preventDefault();
+          const name = form.name.value.trim();
+          const email = form.email.value.trim();
+          const message = form.message.value.trim();
+          if(!name || !email || !message){
+            alert('Merci de remplir tous les champs.');
+            return;
+          }
+          // mailto fallback (ouvre le client mail)
+          const subject = encodeURIComponent('Contact portfolio de ' + name);
+          const body = encodeURIComponent(message + '\n\nEmail: ' + email);
+          window.location.href = `mailto:andriamjr@gmail.com?subject=${subject}&body=${body}`;
+        });
+      }
+    })();
+
+    /* Typing effect for role text */
+    (function(){
+      const texts = ['Opérateur logistique', 'Technicien informatique', 'Développeur Front‑end'];
+      let i=0, j=0, forward=true;
+      const el = document.querySelector('.role');
+      if(el){
+        function type(){
+          const full = texts[i];
+          el.textContent = full.slice(0, j);
+          if(forward) j++; else j--;
+          if(j === full.length+1){ forward=false; setTimeout(type, 1200); }
+          else if(j === 0){ forward=true; i=(i+1)%texts.length; setTimeout(type, 200); }
+          else setTimeout(type, 80);
+        }
+        type();
+      }
+    })();
+
+    /* Accessibility: close lightbox with Escape */
+    document.addEventListener('keydown', function(e){
+      const lb = document.getElementById('lightbox');
+      if(e.key === 'Escape' && lb && lb.style.display === 'flex'){
+        lb.style.display = 'none';
+        lb.setAttribute('aria-hidden', 'true');
+        lb.querySelector('img').src = '';
+      }
+    });
+  </script>
+</body>
+</html>
